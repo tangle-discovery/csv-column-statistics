@@ -1,6 +1,6 @@
 # A Node.js command for CSV column statistics
 
-The recorded check passed, but the parser accepts some malformed quoting. This dependency-free Node.js command reads a UTF-8 CSV file and writes one JSON object keyed by column name. It counts nonempty fields and distinct strings. For a nonempty column whose values all convert to finite numbers, it adds the minimum, maximum and mean. It handles quoted commas, doubled quotes and embedded line breaks. A row with the wrong field count produces a diagnostic with the starting line number and exit status 1.
+The recorded check passed, but the parser accepts some malformed quoting. This dependency-free Node.js command reads a UTF-8 CSV file and writes one JSON object keyed by column name. It counts nonempty fields and distinct strings. For a nonempty numeric column the command reports the minimum, maximum and mean, returning null for the mean if the sum overflows. It handles quoted commas, doubled quotes and embedded line breaks. A row with the wrong field count produces a diagnostic with the starting line number and exit status 1.
 
 ## How to check it
 
